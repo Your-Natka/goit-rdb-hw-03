@@ -1,0 +1,43 @@
+-- ===============================================
+-- 1. Вибрати дані
+-- ===============================================
+
+-- 1.1. Вибрати всі стовпчики таблиці products
+SELECT * FROM products;
+
+-- 1.2. Вибрати тільки name та phone з таблиці shippers
+SELECT name, phone FROM shippers;
+
+-- ===============================================
+-- 2. Знайти середнє, максимальне та мінімальне значення price з таблиці products
+-- ===============================================
+SELECT 
+    AVG(price) AS average_price,
+    MAX(price) AS max_price,
+    MIN(price) AS min_price
+FROM products;
+
+-- ===============================================
+-- 3. Унікальні category_id та price, відсортувати за спаданням ціни, показати 10 рядків
+-- ===============================================
+SELECT DISTINCT category_id, price
+FROM products
+ORDER BY price DESC
+LIMIT 10;
+
+-- ===============================================
+-- 4. Порахувати кількість продуктів, де ціна від 20 до 100
+-- ===============================================
+SELECT COUNT(*) AS products_between_20_and_100
+FROM products
+WHERE price BETWEEN 20 AND 100;
+
+-- ===============================================
+-- 5. Кількість продуктів та середня ціна за supplier_id
+-- ===============================================
+SELECT 
+    supplier_id,
+    COUNT(*) AS total_products,
+    AVG(price) AS average_price
+FROM products
+GROUP BY supplier_id;
